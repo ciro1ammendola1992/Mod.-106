@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f2c59" />
+  <meta name="theme-color" content="#0b2244" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
@@ -12,10 +12,10 @@
   <title>Mod. 261S1C0133 — Foglio di Uscita Automezzi/Natanti</title>
   <style>
     :root {
-      --primary: #0f2c59;
-      --primary-light: #1e3a8a;
-      --gold: #c59b27;
-      --bg: #eef2f6;
+      --navy: #0b2244;
+      --navy-2: #163a70;
+      --gold: #c99e2e;
+      --bg: #eef2f7;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
@@ -30,14 +30,14 @@
       color: var(--text);
     }
     header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
       padding: 14px 18px;
       border-bottom: 3px solid var(--gold);
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 3px 10px rgba(15, 44, 89, 0.25);
+      box-shadow: 0 4px 14px rgba(11, 34, 68, 0.25);
     }
     .header-inner {
       max-width: 980px;
@@ -48,60 +48,59 @@
       gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .emblem {
-      width: 44px; height: 44px; border-radius: 10px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.35);
+    .crest-slot {
+      width: 50px; height: 56px; border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(201, 158, 46, 0.75);
       display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-align: center;
-      line-height: 1.1; flex-shrink: 0;
+      overflow: hidden; flex-shrink: 0;
     }
-    .kicker { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.9; font-weight: 700; }
+    .crest-slot img { width: 100%; height: 100%; object-fit: contain; display: none; }
+    .kicker { font-size: 10px; text-transform: uppercase; letter-spacing: 0.9px; opacity: 0.9; font-weight: 700; color: #f8e5a8; }
     header h1 { margin: 2px 0 0; font-size: 17px; font-weight: 800; }
     header small { opacity: 0.88; font-size: 11px; display: block; margin-top: 2px; }
     .badge {
       font-size: 11px; padding: 5px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
       white-space: nowrap;
     }
-    .container { max-width: 980px; margin: 14px auto 40px; padding: 0 12px; }
+    .container { max-width: 980px; margin: 14px auto 44px; padding: 0 12px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 15px; margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border-radius: 14px; padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
     .norm-bar {
       font-size: 12px; color: var(--muted);
-      background: #f8fafc; border-left: 4px solid var(--primary);
-      padding: 10px 12px; border-radius: 6px; margin-bottom: 12px;
+      background: #f8fafc; border-left: 4px solid var(--gold);
+      padding: 10px 14px; border-radius: 8px; margin-bottom: 12px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 11px; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 14px; background: #fff;
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 9px; font-size: 14px; background: #fff;
     }
     textarea { min-height: 68px; resize: vertical; }
     .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    button { border: none; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .btn-primary { background: var(--primary-light); color: #fff; }
+    button { border: none; border-radius: 9px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--navy-2); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-ok { background: var(--ok); color: #fff; }
-    .btn-mini { padding: 6px 10px; font-size: 12px; margin-top: 4px; }
+    .btn-mini { padding: 6px 10px; font-size: 12px; margin-top: 5px; }
     .warn-box {
       display: none; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
-      padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-top: 8px;
+      padding: 10px 12px; border-radius: 9px; font-size: 13px; margin-top: 8px;
     }
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-    .tab { flex: 1; background: #e2e8f0; color: var(--text); padding: 10px; border-radius: 8px; font-weight: 600; font-size: 13px; }
-    .tab.active { background: var(--primary); color: #fff; }
+    .tab { flex: 1; background: #e2e8f0; color: var(--text); padding: 10px; border-radius: 9px; font-weight: 700; font-size: 13px; }
+    .tab.active { background: var(--navy); color: #fff; }
     .hidden { display: none !important; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
     th { background: #f8fafc; }
-    .kpi { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .kpi { font-size: 13px; color: var(--muted); margin-top: 8px; }
 
-    /* Intestazione e riferimenti per la stampa A4 */
     .print-header, .print-footer { display: none; }
     @media print {
       header, .tabs, .no-print, #tab-archivio, #tab-rubrica, .norm-bar { display: none !important; }
@@ -109,25 +108,21 @@
       .container { max-width: none; margin: 0; padding: 0; }
       .card { border: none; box-shadow: none; padding: 4px 0; margin-bottom: 8px; }
       .print-header {
-        display: block;
-        border: 2px solid #000;
-        padding: 10px 14px;
-        margin-bottom: 10px;
-        text-align: center;
+        display: flex; align-items: center; gap: 12px;
+        border: 2px solid #000; padding: 10px 14px; margin-bottom: 10px;
       }
-      .print-header .ph-mod { font-size: 11px; font-weight: 700; text-align: right; }
-      .print-header .ph-min { font-size: 13px; font-weight: 800; letter-spacing: 0.4px; }
-      .print-header .ph-dip { font-size: 11px; text-transform: uppercase; margin-top: 2px; }
-      .print-header .ph-uff { font-size: 12px; font-weight: 700; margin-top: 4px; }
-      .print-header .ph-title { font-size: 16px; font-weight: 900; margin: 6px 0 2px; }
-      .print-header .ph-meta { font-size: 11px; }
+      .print-crest { width: 54px; height: 60px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+      .print-crest img { width: 100%; height: 100%; object-fit: contain; display: none; }
+      .ph-body { flex: 1; text-align: center; }
+      .ph-mod { font-size: 11px; font-weight: 700; text-align: right; }
+      .ph-min { font-size: 13px; font-weight: 800; letter-spacing: 0.4px; }
+      .ph-dip { font-size: 11px; text-transform: uppercase; margin-top: 2px; }
+      .ph-uff { font-size: 12px; font-weight: 700; margin-top: 4px; }
+      .ph-title { font-size: 16px; font-weight: 900; margin: 6px 0 2px; }
+      .ph-meta { font-size: 11px; }
       .print-footer {
-        display: block;
-        border-top: 1px solid #000;
-        margin-top: 12px;
-        padding-top: 6px;
-        font-size: 10px;
-        color: #111;
+        display: block; border-top: 1px solid #000; margin-top: 12px;
+        padding-top: 6px; font-size: 10px; color: #111;
       }
       input, select, textarea { border: 1px solid #000; padding: 5px; font-size: 12px; }
     }
@@ -137,7 +132,14 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="emblem">MOD.<br>261</div>
+        <div class="crest-slot" title="Emblema neutro / Stemma locale">
+          <img id="headerCrestImg" alt="Emblema" />
+          <svg id="headerCrestSvg" viewBox="0 0 64 72" width="36" height="40" aria-hidden="true">
+            <path d="M32 4 L58 14 V36 C58 52 46 63 32 68 C18 63 6 52 6 36 V14 Z" fill="rgba(255,255,255,0.12)" stroke="#f8e5a8" stroke-width="3"/>
+            <circle cx="32" cy="34" r="11" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+            <path d="M32 17 V23 M32 45 V51 M15 34 H21 M43 34 H49" stroke="#f8e5a8" stroke-width="2.5"/>
+          </svg>
+        </div>
         <div>
           <div class="kicker">Ministero dell'Interno • Dipartimento della Pubblica Sicurezza</div>
           <h1>Foglio di Uscita Automezzi / Natanti</h1>
@@ -150,17 +152,25 @@
 
   <div class="container">
     <div class="norm-bar">
-      <strong>Inquadramento costituzionale e normativo:</strong> <strong>Art. 97 Cost.</strong> (buon andamento, imparzialità e legalità dell'azione amministrativa), <strong>Art. 98 Cost.</strong> (dovere di servire la Nazione con disciplina ed onore), <strong>Circ. Min. 999, 146000 M. 42.88505 del 10-9-1948</strong> (obbligo di indicare chiaramente ordinante, persone a bordo, itinerario, km, orari, consumi e motivo specifico).
+      <strong>Riferimenti costituzionali e normativi:</strong> <strong>Art. 97 Cost.</strong> (buon andamento, imparzialità e legalità), <strong>Art. 98 Cost.</strong> (disciplina ed onore al servizio della Nazione), <strong>Circ. Min. 999, 146000 M. 42.88505 del 10-9-1948</strong>.
     </div>
 
-    <!-- Intestazione ufficiale in stampa -->
     <div class="print-header">
-      <div class="ph-mod">261S1C0133</div>
-      <div class="ph-min">MINISTERO DELL'INTERNO</div>
-      <div class="ph-dip">DIPARTIMENTO DELLA PUBBLICA SICUREZZA</div>
-      <div class="ph-uff" id="printUfficio">(1) Ufficio / Reparto</div>
-      <div class="ph-title">FOGLIO DI USCITA AUTOMEZZI / NATANTI</div>
-      <div class="ph-meta" id="printMeta"></div>
+      <div class="print-crest">
+        <img id="printCrestImg" alt="Emblema" />
+        <svg id="printCrestSvg" viewBox="0 0 64 72" width="44" height="50" aria-hidden="true">
+          <path d="M32 4 L58 14 V36 C58 52 46 63 32 68 C18 63 6 52 6 36 V14 Z" fill="none" stroke="#000" stroke-width="3"/>
+          <circle cx="32" cy="34" r="10" fill="none" stroke="#000" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="ph-body">
+        <div class="ph-mod">261S1C0133</div>
+        <div class="ph-min">MINISTERO DELL'INTERNO</div>
+        <div class="ph-dip">DIPARTIMENTO DELLA PUBBLICA SICUREZZA</div>
+        <div class="ph-uff" id="printUfficio">(1) Ufficio / Reparto</div>
+        <div class="ph-title">FOGLIO DI USCITA AUTOMEZZI / NATANTI</div>
+        <div class="ph-meta" id="printMeta"></div>
+      </div>
     </div>
 
     <div class="tabs no-print">
@@ -264,6 +274,10 @@
           <button class="btn-ok" onclick="saveRecord()">Salva in Archivio</button>
           <button class="btn-primary" onclick="prepareAndPrint()">Stampa A4 / Salva PDF</button>
           <button class="btn-secondary" onclick="resetForm()">Nuovo Foglio</button>
+          <label class="btn-secondary" style="display:inline-flex;align-items:center;cursor:pointer;margin:0;">
+            Emblema locale
+            <input type="file" accept="image/*" style="display:none;" onchange="setLocalCrest(this)" />
+          </label>
           <button class="btn-secondary" id="installBtn" style="display:none;">Installa App</button>
         </div>
       </div>
@@ -339,10 +353,34 @@
     const MEZZI_KEY = 'foglio_uscita_mezzi_v1';
     const COND_KEY = 'foglio_uscita_cond_v1';
     const UFF_KEY = 'foglio_uscita_ufficio_v1';
+    const CREST_KEY = 'foglio_uscita_crest_v1';
 
     const getJSON = (k, fallback) => {
       try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
     };
+
+    function applyCrest(dataUrl) {
+      const hImg = document.getElementById('headerCrestImg');
+      const pImg = document.getElementById('printCrestImg');
+      const hSvg = document.getElementById('headerCrestSvg');
+      const pSvg = document.getElementById('printCrestSvg');
+      if (dataUrl) {
+        hImg.src = dataUrl; pImg.src = dataUrl;
+        hImg.style.display = 'block'; pImg.style.display = 'block';
+        hSvg.style.display = 'none'; pSvg.style.display = 'none';
+      }
+    }
+
+    function setLocalCrest(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(CREST_KEY, reader.result);
+        applyCrest(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
 
     function saveUfficio() {
       const val = document.getElementById('ufficio').value.trim();
@@ -419,117 +457,4 @@
         numero: document.getElementById('numero').value || nextNumero(),
         data: document.getElementById('data').value,
         tipoMezzo: document.getElementById('tipoMezzo').value,
-        targa: document.getElementById('targa').value.trim().toUpperCase(),
-        conducente: document.getElementById('conducente').value.trim(),
-        perOrdineDi: document.getElementById('perOrdineDi').value.trim(),
-        personeABordo: document.getElementById('personeABordo').value.trim(),
-        motivo: document.getElementById('motivo').value.trim(),
-        itinerario: document.getElementById('itinerario').value.trim(),
-        oraUscita: document.getElementById('oraUscita').value,
-        kmUscita: document.getElementById('kmUscita').value,
-        oraRientro: document.getElementById('oraRientro').value,
-        kmRientro: document.getElementById('kmRientro').value,
-        litri: document.getElementById('litri').value,
-        kmPercorsi: km
-      };
-      const recs = getJSON(DB_KEY, []);
-      recs.push(rec);
-      localStorage.setItem(DB_KEY, JSON.stringify(recs));
-      alert('Foglio ' + rec.numero + ' salvato in archivio locale.');
-      resetForm();
-    }
-
-    function resetForm() {
-      ['targa','conducente','perOrdineDi','personeABordo','motivo','itinerario','oraUscita','kmUscita','oraRientro','kmRientro','litri'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
-      document.getElementById('numero').value = nextNumero();
-      setToday();
-      calcStats();
-      checkCirc1948();
-    }
-
-    function renderArchive() {
-      const q = (document.getElementById('searchBox').value || '').toLowerCase();
-      const recs = getJSON(DB_KEY, []).filter(r =>
-        (r.targa || '').toLowerCase().includes(q) ||
-        (r.conducente || '').toLowerCase().includes(q) ||
-        (r.numero || '').toLowerCase().includes(q)
-      );
-      let tot = 0;
-      const body = document.getElementById('archBody');
-      body.innerHTML = recs.slice().reverse().map(r => {
-        tot += Number(r.kmPercorsi || 0);
-        return `<tr>
-          <td>${r.numero}</td>
-          <td>${r.data || ''}</td>
-          <td>${r.targa || ''}</td>
-          <td>${r.conducente || ''}</td>
-          <td>${r.kmPercorsi || 0}</td>
-          <td><button class="btn-secondary btn-mini" onclick="delRec(${r.id})">Elimina</button></td>
-        </tr>`;
-      }).join('');
-      document.getElementById('archTotal').textContent = `Record: ${recs.length} | Totale km: ${tot}`;
-    }
-
-    function delRec(id) {
-      const recs = getJSON(DB_KEY, []).filter(r => r.id !== id);
-      localStorage.setItem(DB_KEY, JSON.stringify(recs));
-      renderArchive();
-    }
-
-    function addMezzo() {
-      const v = document.getElementById('newTarga').value.trim().toUpperCase();
-      if (!v) return;
-      const list = getJSON(MEZZI_KEY, []);
-      if (!list.includes(v)) list.push(v);
-      localStorage.setItem(MEZZI_KEY, JSON.stringify(list));
-      document.getElementById('newTarga').value = '';
-      renderRubrica();
-    }
-
-    function addCond() {
-      const v = document.getElementById('newCond').value.trim();
-      if (!v) return;
-      const list = getJSON(COND_KEY, []);
-      if (!list.includes(v)) list.push(v);
-      localStorage.setItem(COND_KEY, JSON.stringify(list));
-      document.getElementById('newCond').value = '';
-      renderRubrica();
-    }
-
-    function renderRubrica() {
-      const m = getJSON(MEZZI_KEY, []);
-      const c = getJSON(COND_KEY, []);
-      document.getElementById('listTarghe').innerHTML = m.map(x => `<option value="${x}">`).join('');
-      document.getElementById('listConducenti').innerHTML = c.map(x => `<option value="${x}">`).join('');
-      document.getElementById('rubricaInfo').textContent = `Targhe salvate: ${m.length} | Conducenti salvati: ${c.length}`;
-    }
-
-    function downloadFile(name, content, type) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([content], { type }));
-      a.download = name;
-      a.click();
-    }
-
-    function exportJSON() {
-      downloadFile('backup_foglio_uscita.json', JSON.stringify(getJSON(DB_KEY, []), null, 2), 'application/json');
-    }
-
-    function exportCSV() {
-      const recs = getJSON(DB_KEY, []);
-      const head = ['Ufficio','Numero','Data','TipoMezzo','Targa','Conducente','KmUscita','KmRientro','KmPercorsi','Litri'];
-      const rows = recs.map(r => [r.ufficio||'',r.numero,r.data,r.tipoMezzo,r.targa,r.conducente,r.kmUscita,r.kmRientro,r.kmPercorsi,r.litri].join(';'));
-      downloadFile('archivio_foglio_uscita.csv', [head.join(';'), ...rows].join('\n'), 'text/csv;charset=utf-8');
-    }
-
-    const savedUff = localStorage.getItem(UFF_KEY) || '';
-    document.getElementById('ufficio').value = savedUff;
-    saveUfficio();
-    document.getElementById('numero').value = nextNumero();
-    setToday();
-    renderRubrica();
-  </script>
-</body>
-</html>
+        targa: document.getElementById('
