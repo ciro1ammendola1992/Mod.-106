@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f2c59" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Foglio di Uscita Automezzi/Natanti - Mod. 261S1C0133</title>
+  <style>
+    :root {
+      --primary: #0f2c59;
+      --accent: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    header small { opacity: 0.85; font-size: 11px; display: block; }
+    .badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      white-space: nowrap;
+    }
+    .container { max-width: 960px; margin: 14px auto 40px; padding: 0 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-mini { padding: 6px 10px; font-size: 12px; margin-top: 4px; }
+    .warn-box {
+      display: none;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { flex: 1; background: #e2e8f0; color: var(--text); padding: 10px; border-radius: 8px; font-weight: 600; font-size: 13px; }
+    .tab.active { background: var(--primary); color: #fff; }
+    .hidden { display: none !important; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    th { background: #f8fafc; }
+    .kpi { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    @media print {
+      header, .tabs, .no-print, #tab-archivio, #tab-rubrica { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: none; margin: 0; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      input, select, textarea { border: 1px solid #000; padding: 4px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Foglio di Uscita Automezzi/Natanti</h1>
+      <small>Mod. 261S1C0133 • Offline PWA</small>
+    </div>
+    <span class="badge" id="netStatus">Offline pronto</span>
+  </header>
+
+  <div class="container">
+    <div class="tabs no-print">
+      <button class="tab active" onclick="showTab('compila', this)">Compila</button>
+      <button class="tab" onclick="showTab('archivio', this)">Archivio</button>
+      <button class="tab" onclick="showTab('rubrica', this)">Rubrica</button>
+    </div>
+
+    <div id="tab-compila">
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label>N. Foglio</label>
+            <input id="numero" type="text" />
+          </div>
+          <div>
+            <label>Data</label>
+            <input id="data" type="date" />
+            <button type="button" class="btn-secondary btn-mini" onclick="setToday()">Oggi</button>
+          </div>
+          <div>
+            <label>Tipo Mezzo</label>
+            <select id="tipoMezzo">
+              <option>Autovettura</option>
+              <option>Autocarro</option>
+              <option>Motoveicolo</option>
+              <option>Natante</option>
+            </select>
+          </div>
+          <div>
+            <label>Targa</label>
+            <input id="targa" type="text" list="listTarghe" placeholder="es. POLIZIA ..." oninput="autoFillKm()" />
+            <datalist id="listTarghe"></datalist>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label>Conducente</label>
+            <input id="conducente" type="text" list="listConducenti" />
+            <datalist id="listConducenti"></datalist>
+          </div>
+          <div>
+            <label>Per ordine di</label>
+            <input id="perOrdineDi" type="text" />
+          </div>
+          <div>
+            <label>Persone a bordo (Circ. 1948)</label>
+            <input id="personeABordo" type="text" placeholder="Nominativi o 'Solo conducente'" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label>Motivo del servizio</label>
+          <textarea id="motivo" oninput="checkCirc1948()" placeholder="Indicare chiaramente il motivo specifico"></textarea>
+          <div id="warn1948" class="warn-box">
+            ⚠️ Attenzione (Circ. Min. 10-9-1948): evitare formule vaghe come "servizi vari", "a disposizione" o "giri in città".
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label>Itinerario</label>
+          <textarea id="itinerario" placeholder="Esatto itinerario da percorrere"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label>Ora Uscita</label>
+            <input id="oraUscita" type="time" />
+            <button type="button" class="btn-secondary btn-mini" onclick="setNow('oraUscita')">Adesso</button>
+          </div>
+          <div>
+            <label>Contachilometri Uscita</label>
+            <input id="kmUscita" type="number" oninput="calcStats()" />
+          </div>
+          <div>
+            <label>Ora Rientro</label>
+            <input id="oraRientro" type="time" />
+            <button type="button" class="btn-secondary btn-mini" onclick="setNow('oraRientro')">Adesso</button>
+          </div>
+          <div>
+            <label>Contachilometri Rientro</label>
+            <input id="kmRientro" type="number" oninput="calcStats()" />
+          </div>
+          <div>
+            <label>Carburante (litri)</label>
+            <input id="litri" type="number" step="0.1" oninput="calcStats()" />
+          </div>
+        </div>
+        <div class="kpi" id="statsOut">Km percorsi: <strong>0</strong> | Media consumo: <strong>—</strong></div>
+      </div>
+
+      <div class="card no-print">
+        <div class="row-btns">
+          <button class="btn-ok" onclick="saveRecord()">Salva in Archivio</button>
+          <button class="btn-primary" onclick="window.print()">Stampa A4 / Salva PDF</button>
+          <button class="btn-secondary" onclick="resetForm()">Nuovo Foglio</button>
+          <button class="btn-secondary" id="installBtn" style="display:none;">Installa App</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-archivio" class="hidden">
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label>Filtra per Targa o Conducente</label>
+            <input id="searchBox" type="text" oninput="renderArchive()" placeholder="Cerca..." />
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:8px;">
+            <button class="btn-secondary" onclick="exportJSON()">Backup JSON</button>
+            <button class="btn-secondary" onclick="exportCSV()">Esporta CSV</button>
+          </div>
+        </div>
+        <div class="kpi" id="archTotal">Totale km: 0</div>
+        <div style="overflow-x:auto;margin-top:8px;">
+          <table>
+            <thead>
+              <tr><th>N.</th><th>Data</th><th>Targa</th><th>Conducente</th><th>Km</th><th></th></tr>
+            </thead>
+            <tbody id="archBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-rubrica" class="hidden">
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label>Aggiungi Targa</label>
+            <input id="newTarga" type="text" placeholder="es. POLIZIA A1234" />
+            <button class="btn-primary btn-mini" onclick="addMezzo()">Aggiungi</button>
+          </div>
+          <div>
+            <label>Aggiungi Conducente</label>
+            <input id="newCond" type="text" placeholder="Cognome Nome" />
+            <button class="btn-primary btn-mini" onclick="addCond()">Aggiungi</button>
+          </div>
+        </div>
+        <div class="kpi" id="rubricaInfo" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('installBtn');
+      btn.style.display = 'inline-block';
+      btn.onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        btn.style.display = 'none';
+      };
+    });
+
+    const DB_KEY = 'foglio_uscita_records_v1';
+    const MEZZI_KEY = 'foglio_uscita_mezzi_v1';
+    const COND_KEY = 'foglio_uscita_cond_v1';
+
+    const getJSON = (k, fallback) => {
+      try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
+    };
+
+    function showTab(name, el) {
+      ['compila', 'archivio', 'rubrica'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      if (name === 'archivio') renderArchive();
+      if (name === 'rubrica') renderRubrica();
+    }
+
+    function nextNumero() {
+      const recs = getJSON(DB_KEY, []);
+      const year = new Date().getFullYear();
+      return String(recs.length + 1).padStart(3, '0') + '/' + year;
+    }
+
+    function setToday() {
+      document.getElementById('data').value = new Date().toISOString().slice(0, 10);
+    }
+
+    function setNow(id) {
+      const d = new Date();
+      document.getElementById(id).value = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+    }
+
+    function checkCirc1948() {
+      const v = document.getElementById('motivo').value.toLowerCase();
+      const bad = ['servizi vari', 'a disposizione', 'giri in citta', 'giri in città'];
+      document.getElementById('warn1948').style.display = bad.some(w => v.includes(w)) ? 'block' : 'none';
+    }
+
+    function autoFillKm() {
+      const t = document.getElementById('targa').value.trim().toUpperCase();
+      if (!t) return;
+      const recs = getJSON(DB_KEY, []).filter(r => (r.targa || '').toUpperCase() === t && Number(r.kmRientro) > 0);
+      if (recs.length) {
+        document.getElementById('kmUscita').value = recs[recs.length - 1].kmRientro;
+        calcStats();
+      }
+    }
+
+    function calcStats() {
+      const u = Number(document.getElementById('kmUscita').value || 0);
+      const r = Number(document.getElementById('kmRientro').value || 0);
+      const l = Number(document.getElementById('litri').value || 0);
+      const km = r > u ? (r - u) : 0;
+      const media = (km > 0 && l > 0) ? (km / l).toFixed(2) + ' km/l' : '—';
+      document.getElementById('statsOut').innerHTML = `Km percorsi: <strong>${km}</strong> | Media consumo: <strong>${media}</strong>`;
+      return km;
+    }
+
+    function saveRecord() {
+      const km = calcStats();
+      const rec = {
+        id: Date.now(),
+        numero: document.getElementById('numero').value || nextNumero(),
+        data: document.getElementById('data').value,
+        tipoMezzo: document.getElementById('tipoMezzo').value,
+        targa: document.getElementById('targa').value.trim().toUpperCase(),
+        conducente: document.getElementById('conducente').value.trim(),
+        perOrdineDi: document.getElementById('perOrdineDi').value.trim(),
+        personeABordo: document.getElementById('personeABordo').value.trim(),
+        motivo: document.getElementById('motivo').value.trim(),
+        itinerario: document.getElementById('itinerario').value.trim(),
+        oraUscita: document.getElementById('oraUscita').value,
+        kmUscita: document.getElementById('kmUscita').value,
+        oraRientro: document.getElementById('oraRientro').value,
+        kmRientro: document.getElementById('kmRientro').value,
+        litri: document.getElementById('litri').value,
+        kmPercorsi: km
+      };
+      const recs = getJSON(DB_KEY, []);
+      recs.push(rec);
+      localStorage.setItem(DB_KEY, JSON.stringify(recs));
+      alert('Foglio ' + rec.numero + ' salvato in archivio locale.');
+      resetForm();
+    }
+
+    function resetForm() {
+      ['targa','conducente','perOrdineDi','personeABordo','motivo','itinerario','oraUscita','kmUscita','oraRientro','kmRientro','litri'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('numero').value = nextNumero();
+      setToday();
+      calcStats();
+      checkCirc1948();
+    }
+
+    function renderArchive() {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase();
+      const recs = getJSON(DB_KEY, []).filter(r =>
+        (r.targa || '').toLowerCase().includes(q) ||
+        (r.conducente || '').toLowerCase().includes(q) ||
+        (r.numero || '').toLowerCase().includes(q)
+      );
+      let tot = 0;
+      const body = document.getElementById('archBody');
+      body.innerHTML = recs.slice().reverse().map(r => {
+        tot += Number(r.kmPercorsi || 0);
+        return `<tr>
+          <td>${r.numero}</td>
+          <td>${r.data || ''}</td>
+          <td>${r.targa || ''}</td>
+          <td>${r.conducente || ''}</td>
+          <td>${r.kmPercorsi || 0}</td>
+          <td><button class="btn-secondary btn-mini" onclick="delRec(${r.id})">Elimina</button></td>
+        </tr>`;
+      }).join('');
+      document.getElementById('archTotal').textContent = `Record: ${recs.length} | Totale km: ${tot}`;
+    }
+
+    function delRec(id) {
+      const recs = getJSON(DB_KEY, []).filter(r => r.id !== id);
+      localStorage.setItem(DB_KEY, JSON.stringify(recs));
+      renderArchive();
+    }
+
+    function addMezzo() {
+      const v = document.getElementById('newTarga').value.trim().toUpperCase();
+      if (!v) return;
+      const list = getJSON(MEZZI_KEY, []);
+      if (!list.includes(v)) list.push(v);
+      localStorage.setItem(MEZZI_KEY, JSON.stringify(list));
+      document.getElementById('newTarga').value = '';
+      renderRubrica();
+    }
+
+    function addCond() {
+      const v = document.getElementById('newCond').value.trim();
+      if (!v) return;
+      const list = getJSON(COND_KEY, []);
+      if (!list.includes(v)) list.push(v);
+      localStorage.setItem(COND_KEY, JSON.stringify(list));
+      document.getElementById('newCond').value = '';
+      renderRubrica();
+    }
+
+    function renderRubrica() {
+      const m = getJSON(MEZZI_KEY, []);
+      const c = getJSON(COND_KEY, []);
+      document.getElementById('listTarghe').innerHTML = m.map(x => `<option value="${x}">`).join('');
+      document.getElementById('listConducenti').innerHTML = c.map(x => `<option value="${x}">`).join('');
+      document.getElementById('rubricaInfo').textContent = `Targhe salvate: ${m.length} | Conducenti salvati: ${c.length}`;
+    }
+
+    function downloadFile(name, content, type) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name;
+      a.click();
+    }
+
+    function exportJSON() {
+      downloadFile('backup_foglio_uscita.json', JSON.stringify(getJSON(DB_KEY, []), null, 2), 'application/json');
+    }
+
+    function exportCSV() {
+      const recs = getJSON(DB_KEY, []);
+      const head = ['Numero','Data','TipoMezzo','Targa','Conducente','KmUscita','KmRientro','KmPercorsi','Litri'];
+      const rows = recs.map(r => [r.numero,r.data,r.tipoMezzo,r.targa,r.conducente,r.kmUscita,r.kmRientro,r.kmPercorsi,r.litri].join(';'));
+      downloadFile('archivio_foglio_uscita.csv', [head.join(';'), ...rows].join('\n'), 'text/csv;charset=utf-8');
+    }
+
+    document.getElementById('numero').value = nextNumero();
+    setToday();
+    renderRubrica();
+  </script>
+</body>
+</html>

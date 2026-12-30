@@ -1,0 +1,24 @@
+{
+  "name": "Foglio di Uscita Automezzi/Natanti",
+  "short_name": "Foglio Uscita",
+  "description": "Compilazione, archivio locale e stampa A4 fronte-retro del Mod. 261S1C0133 (offline-first).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f2c59",
+  "theme_color": "#0f2c59",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
